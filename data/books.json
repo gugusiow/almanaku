@@ -1,0 +1,23 @@
+{ "books": [ 
+    {
+        "id": "bk-001",
+        "title": "Percy Jackson and the Lightning Thief",
+        "author": "Rick Riordan",
+        "status": "completed",
+        "dateFinished": "2011-01-01",
+        "score": 9,
+        "spine": "yellow",
+        "tags": ["myth", "classic"]
+    }, 
+    {
+        "id": "bk-002",
+        "title": "Percy Jackson and the Sea of Monsters",
+        "author": "Rick Riordan",
+        "status": "completed",
+        "dateFinished": "2011-01-01",
+        "score": 9,
+        "spine": "green",
+        "tags": ["myth", "classic"]
+    }
+ ] }
+
