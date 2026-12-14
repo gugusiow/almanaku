@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Book } from './lib/types'
+  import Spine from './lib/Spine.svelte' 
 
   let books = $state<Book[]>([])
   let error = $state<string | null>(null)
@@ -27,10 +28,22 @@
   {:else if books.length === 0}
     <p>Loading...</p>
   {:else}
-    <ul>
+    <div class="shelf">
       {#each books as book (book.id)}
-        <li>{book.title}</li>
+        <Spine {book} />
       {/each}
-    </ul>
+    </div>
   {/if}
 </main>
+
+<style> 
+  .shelf {
+    margin-inline: auto;  /* align the shelf to page center */
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 12px;
+    background: #B8926A;
+    width: fit-content;
+  }
+</style>
