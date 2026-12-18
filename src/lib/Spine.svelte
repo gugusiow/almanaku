@@ -6,12 +6,12 @@
 <script lang="ts">
     import type { Book } from './types'
 
-    let { book }: { book: Book } = $props() // inputs to a component are referred to as props, which is short for properties.
+    let { book, onselect }: { book: Book; onselect: (book: Book) => void } = $props() // inputs to a component are referred to as props, which is short for properties.
 </script>
 
-<div class="spine" style:background={book.spine}>
+<button type="button" class="spine" style:background={book.spine} onclick={() => onselect(book)}>
     <span>{book.title}</span>
-</div>
+</button>
 
 <style>
     .spine {
@@ -22,6 +22,9 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
     }
 
     span {

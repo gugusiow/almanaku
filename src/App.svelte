@@ -1,9 +1,11 @@
 <script lang="ts">
   import type { Book } from './lib/types'
   import Spine from './lib/Spine.svelte' 
+  import BookPanel from './lib/BookPanel.svelte'
 
   let books = $state<Book[]>([])
   let error = $state<string | null>(null)
+  let selected = $state<Book | null>(null)  // null means panel is closed, otherwise book is open
 
   $effect(() => {
     fetch('/books')
@@ -30,9 +32,12 @@
   {:else}
     <div class="shelf">
       {#each books as book (book.id)}
-        <Spine {book} />
+        <Spine {book} onselect={(picked) => (selected = picked)} />
       {/each}
     </div>
+  {/if}
+  {#if selected}
+    <BookPanel book={selected} onclose={() => (selected = null)} />
   {/if}
 </main>
 
@@ -47,3 +52,11 @@
     width: fit-content;
   }
 </style>
+
+<!-- start frontend
+  npm run dev
+-->
+
+<!-- start backend
+  npx json-server --watch data/books.json --port 3001 
+-->

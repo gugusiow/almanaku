@@ -1,0 +1,24 @@
+<script lang="ts">
+    import type { Book } from './types'
+
+    let { book, onclose }: { book: Book; onclose: () => void } = $props()
+</script>
+
+<section class="panel">
+    <button type="button" onclick={onclose}>Close</button>
+    <h2>{book.title}</h2>
+    <p>{book.author}</p>
+    <p>{book.summary ?? 'No summary.'}</p>
+    <p>{book.review ?? 'No review.'}</p>
+</section>
+
+<style>
+    .panel {
+        width: min(420px, 90vw);
+        margin: 24px auto 0;
+        padding: 16px;
+        background: #f4efe6;
+        color: #1a1a1a;
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    }
+</style>
