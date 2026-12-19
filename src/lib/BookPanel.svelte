@@ -20,5 +20,18 @@
         background: #f4efe6;
         color: #1a1a1a;
         font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        transform-origin: top center;
+        animation: open-book 0.4s ease-out;
+    }
+
+    @keyframes open-book {
+        from {
+            transform: scaleX(0.15);
+            opacity: 0.3;
+        } 
+        to {
+            transform: scaleX(1);
+            opacity: 1;
+        }
     }
 </style>

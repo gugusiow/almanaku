@@ -9,29 +9,37 @@
     let { book, onselect }: { book: Book; onselect: (book: Book) => void } = $props() // inputs to a component are referred to as props, which is short for properties.
 </script>
 
-<button type="button" class="spine" style:background={book.spine} onclick={() => onselect(book)}>
-    <span>{book.title}</span>
+<button type="button" class="spine" onclick={() => onselect(book)}>
+    <img src="/spines/{book.spine}.png" alt=""/>
+    <!-- <span>{book.title}</span> -->
 </button>
 
 <style>
     .spine {
-        width: 48px;
-        height: 150px;
-        border: 4px solid #191919;
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        position: relative;
         padding: 0;
-        font: inherit;
-        cursor: pointer;
+        border: none;
+        background: none;
+        width: 64px;
+        height: 192px;
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
     }
 
     span {
-        writing-mode: vertical-rl; /* shows the text vertically from right to left */
-        font-size: 12px;
-        color: black;
-        letter-spacing: 0.05em; /* add gap with size of 5% element's computed font size */
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* writing-mode: vertical-rl; shows the text vertically from right to left */
+        /* font-size: 12px; */
+        /* color: black; */
+        /* letter-spacing: 0.05em; add gap with size of 5% element's computed font size */
     }
 </style>
 

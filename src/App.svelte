@@ -37,7 +37,9 @@
     </div>
   {/if}
   {#if selected}
+    {#key selected.id}  <!-- this destroys the old panel and creates a new one when id changes -->
     <BookPanel book={selected} onclose={() => (selected = null)} />
+    {/key}
   {/if}
 </main>
 
@@ -46,7 +48,7 @@
     margin-inline: auto;  /* align the shelf to page center */
     display: flex;
     align-items: flex-end;
-    gap: 6px;
+    gap: 10px;
     padding: 12px;
     background: #B8926A;
     width: fit-content;
