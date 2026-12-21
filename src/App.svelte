@@ -52,7 +52,31 @@
     padding: 12px;
     background: #B8926A;
     width: fit-content;
+    border: 4px solid #3a2a1c;
+    box-shadow: 0 8px 0 #3a2a1c;
   }
+
+  :global(body) { 
+    background: rgb(55, 68, 88);
+  }
+
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 16px;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    margin: 0 0 32px;
+    color: #f4efe6;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 40px;
+    letter-spacing: 0.04em;
+  }
+
 </style>
 
 <!-- start frontend
