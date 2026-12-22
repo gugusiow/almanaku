@@ -8,6 +8,12 @@
     <button type="button" onclick={onclose}>Close</button>
     <h2>{book.title}</h2>
     <p>{book.author}</p>
+    {#if book.score !== undefined}
+        <p>Score: {book.score}</p>
+    {/if}
+    {#if book.dateFinished} 
+        <p>Finished: {book.dateFinished}</p>
+    {/if}
     <p>{book.summary ?? 'No summary.'}</p>
     <p>{book.review ?? 'No review.'}</p>
 </section>
