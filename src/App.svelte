@@ -7,6 +7,10 @@
   let error = $state<string | null>(null)
   let selected = $state<Book | null>(null)  // null means panel is closed, otherwise book is open
 
+  let title = $state('')
+  let author = $state('')
+  let spine = $state('yellow')
+
   $effect(() => {
     fetch('/books')
       .then((res) => {
@@ -20,6 +24,44 @@
         error = err instanceof Error ? err.message : 'Failed to load books'
       })
   })
+
+  function nextBookId(books: Book[]): string {
+    const numbers = books
+      .map((book) => Number(book.id.slice(3)))
+      .filter((n) => Number.isFinite(n))
+
+    const max = numbers.length === 0 ? 0 : Math.max(...numbers)
+    return `bk-${String(max + 1).padStart(3, '0')}` // next book id will have 000 padding
+  }
+
+  async function addBook(event: SubmitEvent) {
+    event.preventDefault()
+    if (!title.trim() || !author.trim()) return
+
+    const book: Book = {
+      id: nextBookId(books),
+      title: title.trim(),
+      author: author.trim(),
+      status: 'to-read',
+      spine,
+    }
+
+    const res = await fetch('/books', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(book),
+    }) 
+    
+    if (!res.ok) {
+      error = `HTTP ${res.status}`
+      return
+    }
+
+    const saved = (await res.json()) as Book 
+    books = [...books, saved]
+    title = ''
+    author = ''
+  }
 </script>
 
 <main>
@@ -41,6 +83,16 @@
     <BookPanel book={selected} onclose={() => (selected = null)} />
     {/key}
   {/if}
+   
+  <form onsubmit={addBook}>
+    <input bind:value={title} placeholder="Title" />
+    <input bind:value={author} placeholder="Author" />
+    <select bind:value={spine}>
+      <option value="yellow">Yellow</option>
+      <option value="green">Green</option>
+    </select>
+    <button type="submit">Add Book</button>
+  </form>
 </main>
 
 <style> 
@@ -75,6 +127,17 @@
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-size: 40px;
     letter-spacing: 0.04em;
+  }
+
+  form {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  input, select, form button {
+    font: inherit;
+    padding: 6px 8px;
   }
 
 </style>

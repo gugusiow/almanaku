@@ -1,25 +1,39 @@
-{ "books": [ 
+{
+  "books": [
     {
-        "id": "bk-001",
-        "title": "Percy Jackson and the Lightning Thief",
-        "author": "Rick Riordan",
-        "status": "completed",
-        "dateFinished": "2011-01-01",
-        "score": 9,
-        "spine": "yellow",
-        "summary": "It's a book about Percy Jackson finding out his dad is a Greek God!",
-        "review": "It was a cool book!",
-        "tags": ["myth", "classic"]
-    }, 
+      "id": "bk-001",
+      "title": "Percy Jackson and the Lightning Thief",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "dateFinished": "2011-01-01",
+      "score": 9,
+      "spine": "yellow",
+      "summary": "It's a book about Percy Jackson finding out his dad is a Greek God!",
+      "review": "It was a cool book!",
+      "tags": [
+        "myth",
+        "classic"
+      ]
+    },
     {
-        "id": "bk-002",
-        "title": "Percy Jackson and the Sea of Monsters",
-        "author": "Rick Riordan",
-        "status": "completed",
-        "dateFinished": "2011-01-01",
-        "score": 9,
-        "spine": "green",
-        "tags": ["myth", "classic"]
+      "id": "bk-002",
+      "title": "Percy Jackson and the Sea of Monsters",
+      "author": "Rick Riordan",
+      "status": "completed",
+      "dateFinished": "2011-01-01",
+      "score": 9,
+      "spine": "green",
+      "tags": [
+        "myth",
+        "classic"
+      ]
+    },
+    {
+      "id": "bk-003",
+      "title": "Eat, Poop, Die: How Animals Make Our World",
+      "author": "Joe Roman",
+      "status": "to-read",
+      "spine": "yellow"
     }
- ] }
-
+  ]
+}
