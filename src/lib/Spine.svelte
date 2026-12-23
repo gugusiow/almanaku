@@ -9,8 +9,8 @@
     let { book, onselect }: { book: Book; onselect: (book: Book) => void } = $props() // inputs to a component are referred to as props, which is short for properties.
 </script>
 
-<button type="button" class="spine" onclick={() => onselect(book)}>
-    <img src="/spines/{book.spine}.png" alt=""/>
+<button type="button" class="spine" title={book.title} onclick={() => onselect(book)}>
+    <img src="/spines/{book.spine}.png" alt="{book.title}"/>
     <!-- <span>{book.title}</span> -->
 </button>
 
@@ -22,6 +22,13 @@
         background: none;
         width: 64px;
         height: 192px;
+        cursor: pointer;
+        transition: transform 0.12s ease-out;
+    }
+    
+    /* hover animation */
+    .spine:hover {  
+        transform: translateY(-4px);
     }
 
     img {
